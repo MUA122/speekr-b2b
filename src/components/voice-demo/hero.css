@@ -176,10 +176,11 @@
 .vd-free { gap: 8px; font-size: .8125rem; color: var(--muted); }
 .vd-free svg { color: var(--brand-orange); }
 .vd-dial {
-  justify-content: center; min-height: 46px; padding: 10px 22px; border: 0; border-radius: 9px;
-  background: var(--forest); color: white; font: 500 .9375rem/1.4 var(--font-body); cursor: pointer;
+  justify-content: center; gap: 10px; min-height: 48px; padding: 11px 24px; border: 0; border-radius: 999px;
+  background: var(--brand-orange); color: white; font: 400 1rem/1.4 var(--font-body); cursor: pointer;
 }
-.vd-dial:hover { background: #145e40; }
+.vd-dial:hover:not(:disabled) { background: color-mix(in srgb, var(--brand-orange) 88%, #000); }
+.vd-dial svg { flex: none; }
 .vd-dial:disabled { opacity: .72; cursor: progress; }
 .vd-error { width: 100%; font-size: .875rem; color: #923e29; }
 .vd-hero input:focus-visible + span, .vd-hero button:focus-visible, .vd-dialog :focus-visible {

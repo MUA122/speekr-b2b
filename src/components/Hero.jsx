@@ -136,7 +136,7 @@ export default function Hero({ locale = 'en' }) {
           <div className="vd-card-footer">
             <span className="vd-free"><AudioLines size={18} aria-hidden="true" />{ui.free}</span>
             <button ref={dial} className="vd-dial" type="button" aria-haspopup="dialog" disabled={loading} onClick={openCall}>
-              <Phone size={17} aria-hidden="true" />{loading ? ui.loading : ui.start}
+              <Phone size={23} strokeWidth={1.6} aria-hidden="true" />{loading ? ui.loading : ui.start}
             </button>
             {loadError && <span className="vd-error" role="alert">{ui.loadError}</span>}
           </div>

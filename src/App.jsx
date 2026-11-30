@@ -811,6 +811,7 @@ function App() {
             <SectionDivider compact />
           </Box>
           <SecurityTrustSection />
+          <SectionDivider compact />
           <MenaNative locale={locale} />
           <SectionDivider compact />
           <CaseStudiesCarousel locale={locale} />
