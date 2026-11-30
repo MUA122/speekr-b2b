@@ -3,6 +3,15 @@ import { AudioLines, BriefcaseBusiness, Check, Clock3, CodeXml, Headset, Phone, 
 import { languageName, scenarios } from '../data/voice-demo/scenarios.js';
 import './voice-demo/hero.css';
 
+// Shared visual templates until scenario-specific artwork is available.
+const personaArtwork = {
+  en: '/images/Hero-Sec-Tech-Teams-EN-2.png',
+  ar: '/images/Hero-Sec-Tech-Teams-AR-2.png',
+};
+
+// Coach identity controls both chip order and the matching banner artwork.
+const maleCoachIds = new Set(['omar', 'james', 'ahmed', 'daniel', 'youssef']);
+
 const icons = { sales: TrendingUp, care: Headset, leadership: Users, technical: CodeXml, screening: BriefcaseBusiness };
 const labels = {
   en: {
@@ -32,6 +41,12 @@ export default function Hero({ locale = 'en' }) {
   const scenarioGroup = useRef(null);
   const dial = useRef(null);
   const persona = scenario.personas.find(item => item.language === language);
+
+  // Asset/style suffixes are historical; select the visual by coach, not language.
+  const bannerVariant = maleCoachIds.has(persona.id) ? 'en' : 'ar';
+
+  const orderedCoaches = [...scenario.personas].sort((a, b) =>
+    Number(maleCoachIds.has(b.id)) - Number(maleCoachIds.has(a.id)));
 
   function closeCall(chooseScenario = false) {
     setCall(null);
@@ -82,14 +97,14 @@ export default function Hero({ locale = 'en' }) {
         </div>
 
         <section className="vd-card" aria-labelledby="vd-roleplay-title">
-          <div className="vd-cover">
+          <div className={`vd-cover vd-cover--art vd-cover--${bannerVariant}`}>
             <div className="vd-cover-copy">
               <span className="vd-category">{scenario.name[locale]}</span>
               <h2 id="vd-roleplay-title">{persona.title[locale]}</h2>
               <span className="vd-duration"><Clock3 size={15} aria-hidden="true" />{ui.duration}</span>
             </div>
-            <div className="vd-photo" aria-hidden="true">
-              <img key={persona.id} src={persona.portrait} width="200" height="200" alt="" />
+            <div className="vd-persona-art" aria-hidden="true">
+              <img src={personaArtwork[bannerVariant]} alt="" />
             </div>
           </div>
 
@@ -103,9 +118,9 @@ export default function Hero({ locale = 'en' }) {
             </div>
             <fieldset className="vd-group vd-coaches" disabled={loading}>
               <legend>{ui.coach}</legend>
-              <div className="vd-personas">
-                {scenario.personas.map(option => (
-                  <label className="vd-persona" key={option.id}>
+              <div className="vd-personas" dir="ltr">
+                {orderedCoaches.map(option => (
+                  <label className="vd-persona" key={option.id} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
                     <input type="radio" name="demo-coach" checked={language === option.language} onChange={() => setLanguage(option.language)} />
                     <span className="vd-persona-body">
                       <img src={option.portrait} width="40" height="40" alt="" />

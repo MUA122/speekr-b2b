@@ -44,24 +44,20 @@ export default function SecurityTrustSection() {
         '--trust-paper': brand.ivory,
         '--trust-orange': brand.orange,
         '--trust-line': brand.line,
+        '--trust-lime': brand.limeStrong,
         bgcolor: 'background.default',
       }}
     >
+      <div className="trust-background" aria-hidden="true">
+        <img className="trust-art" src="/images/Security03.png" alt=""
+          width="2192" height="1826" loading="lazy" decoding="async" />
+      </div>
       <div className="trust-layout">
         <header className="trust-feature">
-          <img
-            className="trust-art"
-            src="/images/security-lock.webp"
-            alt=""
-            width="1120"
-            height="840"
-            loading="lazy"
-            decoding="async"
-          />
           <div className="trust-feature-content">
             <p id="trust-label" className="trust-label">Security &amp; Trust</p>
             <h2 id="security-title" className="trust-heading">
-              Enterprise-grade protection,{' '}<span>by default</span>
+              Enterprise-grade<br />protection, by default
             </h2>
             <a className="trust-link" href="#security-overview">
               Read our security overview

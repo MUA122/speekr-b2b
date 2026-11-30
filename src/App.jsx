@@ -807,9 +807,10 @@ function App() {
           <GrowthOpportunities /> */}
           {/* <SectionDivider /> */}
           {/* Temporarily hidden: <EnterpriseFeatures /> */}
-          <SectionDivider compact />
+          <Box sx={{ position: 'relative', top: { xs: 12, md: 20 } }}>
+            <SectionDivider compact />
+          </Box>
           <SecurityTrustSection />
-          <SectionDivider compact />
           <MenaNative locale={locale} />
           <SectionDivider compact />
           <CaseStudiesCarousel locale={locale} />
