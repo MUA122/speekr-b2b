@@ -68,7 +68,11 @@ function VoiceBubble({ place, playback, controller, onToggle, locale }) {
       aria-label={`${place.sample?.src ? ui[action] : ui.unavailable} · ${name} · ${place.country[locale]}${qualifier}`}
       aria-controls="atlas-listening" onClick={() => onToggle(place)}>
       <span className="atlas-bubble-copy">
-        <span className="atlas-country">{place.country[locale]}{qualifier}</span>
+        <span className="atlas-country">
+          <span className="atlas-country-name">{place.country[locale]}</span>
+          <img className="atlas-country-flag" src={`/images/voice-atlas/flags/${place.id}.svg`}
+            width="18" height="12" alt="" aria-hidden="true" loading="lazy" />
+        </span>
         <span className="atlas-phrase" lang={place.sample?.src ? place.lang : locale} dir="auto">
           {place.sample?.transcript || name}
         </span>

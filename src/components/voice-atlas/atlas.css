@@ -58,7 +58,16 @@
 .atlas-bubble[data-tail="top"]::before { top: -5px; left: calc(50% - 6px); }
 .atlas-bubble-copy { grid-area: 1 / 1; min-width: 0; display: grid; gap: 4px; align-content: center; }
 .atlas-country {
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px; min-width: 0;
   color: #c9e6a7; font-weight: 500; font-size: clamp(.64rem, .78vw, .78rem); line-height: 1.25;
+}
+.atlas-country-name { min-width: 0; }
+.atlas-country-flag {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 12px;
+  object-fit: contain;
+  pointer-events: none;
 }
 .atlas-phrase {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
